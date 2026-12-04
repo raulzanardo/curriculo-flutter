@@ -15,71 +15,119 @@ class PageHome extends StatefulWidget {
   State<PageHome> createState() => _PageHomeState();
 }
 
-class _PageHomeState extends State<PageHome> with SingleTickerProviderStateMixin {
+class _PageHomeState extends State<PageHome>
+    with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_onTabChanged);
+  }
+
+  void _onTabChanged() {
+    if (mounted && !_tabController.indexIsChanging) {
+      setState(() {});
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabController.removeListener(_onTabChanged);
+    _tabController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final themeNotifier = Provider.of<ThemeNotifier>(context);
+    final locale = I18n.of(context).locale;
+    final labels = ["Currículo".i18n, "Portfólio".i18n, "Sobre".i18n];
+    final showActions = MediaQuery.sizeOf(context).width > 370;
 
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        body: NestedScrollView(
-          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-            return <Widget>[
-              SliverAppBar(
-                pinned: MediaQuery.of(context).size.width > 800,
-                floating: true,
-                forceElevated: innerBoxIsScrolled,
-                title: AppBar(
-                  centerTitle: MediaQuery.of(context).size.width < 370,
-                  title: TabBar(
-                    controller: _tabController,
-                    labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-                    dividerHeight: 0,
-                    tabAlignment: TabAlignment.start,
-                    isScrollable: true,
-                    tabs: ["Currículo".i18n, "Portfólio".i18n, "Sobre".i18n].map<Tab>((String menuItem) {
-                      return Tab(text: menuItem);
-                    }).toList(),
-                    onTap: (index) {},
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 64,
+        titleSpacing: 0,
+        centerTitle: false,
+        title: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 860),
+            child: Row(
+              children: [
+                for (var index = 0; index < labels.length; index++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 2),
+                    child: TextButton(
+                      onPressed: () {
+                        _tabController.animateTo(index);
+                        setState(() {});
+                      },
+                      style: TextButton.styleFrom(
+                        backgroundColor: _tabController.index == index
+                            ? Theme.of(
+                                context,
+                              ).colorScheme.surfaceContainerHighest
+                            : Colors.transparent,
+                        foregroundColor: _tabController.index == index
+                            ? Theme.of(context).colorScheme.primary
+                            : Theme.of(context).colorScheme.onSurface,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 10,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: Text(
+                        labels[index],
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ),
                   ),
-                  actions: (MediaQuery.of(context).size.width > 370)
-                      ? [
-                          IconButton(
-                            tooltip: I18n.of(context).locale.languageCode.toUpperCase(),
-                            onPressed: () {
-                              if (I18n.of(context).locale == const Locale("pt", "BR")) {
-                                I18n.of(context).locale = const Locale("en", "US");
-                              } else {
-                                I18n.of(context).locale = const Locale("pt", "BR");
-                              }
-                              setState(() {});
-                            },
-                            icon: const Icon(Icons.language),
-                          ),
-                          IconButton(
-                            tooltip: themeNotifier.getText(),
-                            onPressed: () {
-                              themeNotifier.toggleTheme();
-                            },
-                            icon: Icon(themeNotifier.getThemeIcon()),
-                          ),
-                        ]
-                      : <Widget>[],
-                ),
-              ),
-            ];
-          },
-          body: TabBarView(controller: _tabController, children: const [PageResume(), PagePortfolio(), PageAbout()]),
+                if (showActions) ...[
+                  const Spacer(),
+                  IconButton(
+                    constraints: const BoxConstraints.tightFor(width: 40),
+                    padding: EdgeInsets.zero,
+                    tooltip: locale.languageCode == 'pt'
+                        ? 'Switch to English'
+                        : 'Mudar para português',
+                    onPressed: () {
+                      I18n.of(
+                        context,
+                      ).locale = locale == const Locale('pt', 'BR')
+                          ? const Locale('en', 'US')
+                          : const Locale('pt', 'BR');
+                      setState(() {});
+                    },
+                    icon: const Icon(Icons.language),
+                  ),
+                  IconButton(
+                    constraints: const BoxConstraints.tightFor(width: 40),
+                    padding: EdgeInsets.zero,
+                    tooltip: themeNotifier.getText(),
+                    onPressed: themeNotifier.toggleTheme,
+                    icon: Icon(themeNotifier.getThemeIcon()),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Divider(
+            height: 1,
+            color: Theme.of(context).colorScheme.outlineVariant,
+          ),
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabController,
+        children: const [PageResume(), PagePortfolio(), PageAbout()],
       ),
     );
   }

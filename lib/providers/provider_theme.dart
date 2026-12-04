@@ -1,8 +1,23 @@
 import 'package:flutter/material.dart';
 
-final ThemeData light = ThemeData(colorSchemeSeed: Colors.orange, useMaterial3: true);
+const _accentColor = Color(0xFFB36BFF);
 
-final ThemeData dark = ThemeData.dark(useMaterial3: true);
+final ThemeData light = ThemeData(
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: _accentColor,
+    brightness: Brightness.light,
+  ),
+  useMaterial3: true,
+);
+
+final ThemeData dark = ThemeData.dark(useMaterial3: true).copyWith(
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: _accentColor,
+    brightness: Brightness.dark,
+  ).copyWith(surface: const Color(0xFF101010)),
+  scaffoldBackgroundColor: const Color(0xFF101010),
+  appBarTheme: const AppBarTheme(backgroundColor: Color(0xFF151515)),
+);
 
 class ThemeNotifier with ChangeNotifier {
   ThemeData _themeData;

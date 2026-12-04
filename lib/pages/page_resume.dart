@@ -1,119 +1,357 @@
-import 'package:curriculo/widgets/widget_custom_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../widgets/widget_photo.dart';
-import '../widgets/widget_text_box.dart';
-
 import '../localization/localization_resume.i18n.dart';
 
-class PageResume extends StatefulWidget {
+class PageResume extends StatelessWidget {
   const PageResume({super.key});
 
   @override
-  State<PageResume> createState() => _PageResumeState();
-}
-
-class _PageResumeState extends State<PageResume> {
-  @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final experiences = <_Experience>[
+      _Experience(
+        'Desenvolvedor Frontend | Petplace'.i18n,
+        'Mai 2025 – Dez 2025'.i18n,
+        [
+          'Desenvolvi interfaces responsivas e acessíveis em React e TypeScript para a plataforma SaaS 24Pet Shelter, usada na gestão de abrigos e organizações de proteção animal.'
+              .i18n,
+          'Traduzi requisitos de Produto em experiências claras para usuários não técnicos.'
+              .i18n,
+          'Otimizei fluxos críticos para simplificar tarefas recorrentes e melhorar a usabilidade em produção.'
+              .i18n,
+          'Trabalhei com Produto, QA e DevOps em entregas ágeis, com CI/CD no Microsoft Azure, code review e padrões frontend.'
+              .i18n,
+        ],
+      ),
+      _Experience('Desenvolvedor Flutter | MyOrbit'.i18n, 'Mai 2024 – Mai 2025'.i18n, [
+        'Desenvolvi funcionalidades em Flutter e Dart para Android e iOS em um aplicativo de gestão de relacionamentos e círculos sociais voltado à privacidade.'
+            .i18n,
+        'Implementei fluxos e componentes UX/UI em conjunto com Design, da concepção à evolução em produção.'
+            .i18n,
+        'Integrei o app a APIs REST e implementei serviços em Node.js, NestJS e TypeScript, aplicando regras de negócio e Clean Architecture.'
+            .i18n,
+        'Implementei autenticação e autorização e usei Design Patterns para manter o código seguro e sustentável.'
+            .i18n,
+      ]),
+      _Experience(
+        'Desenvolvedor Flutter | Pensenova'.i18n,
+        'Out 2020 – Mai 2024'.i18n,
+        [
+          'Atuei como referência técnica no desenvolvimento de aplicativos mobile publicados para automação industrial, tomando decisões de arquitetura e entregando apps Flutter da concepção à publicação.'
+              .i18n,
+          'Entreguei o CoPal, app para parametrização e controle de robôs industriais.'
+              .i18n,
+          'Desenhei interfaces mobile para operações industriais complexas, priorizando clareza e usabilidade.'
+              .i18n,
+          'Integrei os aplicativos ao hardware de automação (IoT), preservando confiabilidade e desempenho em ambiente operacional.'
+              .i18n,
+        ],
+        appLink: 'https://apps.apple.com/br/app/copal/id1660752505',
+      ),
+      _Experience(
+        'Desenvolvedor de Automação | Nova Tecnologia'.i18n,
+        'Out 2014 – Abr 2018'.i18n,
+        [
+          'Desenvolvi sistemas de automação industrial com SCADA e programei robôs industriais para processos de pintura.'
+              .i18n,
+          'Elaborei projetos elétricos e documentação de quadros de comando em EPLAN, e otimizei o controle de processos industriais.'
+              .i18n,
+        ],
+      ),
+      _Experience(
+        'Técnico em Eletrônica | Flex Automation'.i18n,
+        'Mai 2014 – Set 2014'.i18n,
+        [
+          'Montagem e manutenção de placas eletrônicas (SMD e PTH), testes e diagnóstico de falhas.'
+              .i18n,
+        ],
+      ),
+      _Experience(
+        'Estagiário de Automação | Nova Tecnologia'.i18n,
+        'Nov 2012 – Out 2013'.i18n,
+        [
+          'Desenvolvi sistemas de controle para automação predial e soluções de eficiência energética.'
+              .i18n,
+        ],
+      ),
+    ];
+
     return Align(
       alignment: Alignment.topCenter,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: SizedBox(
-          width: 700,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 860),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Wrap(
-                children: [
-                  Container(alignment: Alignment.center, width: (MediaQuery.of(context).size.width > 800) ? 200 : double.infinity, child: const WidgetPhoto()),
-                  Container(
-                    padding: (MediaQuery.of(context).size.width > 800) ? const EdgeInsets.fromLTRB(20.0, 0, 0, 20.0) : const EdgeInsets.all(0.0),
-                    width: (MediaQuery.of(context).size.width > 800) ? 500 : double.infinity,
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final profile = Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Raul Zanardo',
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text('Desenvolvedor Mobile (Flutter) & Frontend'.i18n),
+                      Text('São Paulo, Brasil'.i18n),
+                      const SizedBox(height: 12),
+                      _Link(
+                        label: 'raulzanardo@gmail.com',
+                        uri: 'mailto:raulzanardo@gmail.com',
+                      ),
+                    ],
+                  );
 
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  final photo = CircleAvatar(
+                    radius: 56,
+                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                    backgroundImage: const AssetImage(
+                      'assets/images/photo.png',
+                    ),
+                  );
+
+                  if (constraints.maxWidth < 560) {
+                    return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        WidgetTextBox(
-                          'Resumo Profissional'.i18n,
-                          'Desenvolvedor Frontend, Mobile e Backend com mais de 5 anos de experiência na criação de produtos digitais para web e mobile. Especialista em Flutter, React e NestJS, com forte foco em UX/UI, performance e qualidade de código.\n\nAtuação em produtos SaaS e aplicativos em produção, participando ativamente de decisões técnicas, arquitetura e evolução de produto. Possui background em automação industrial e eletrônica, trazendo visão sistêmica, confiabilidade e engenharia de alto nível para o desenvolvimento de software moderno.\n\nExperiência em AI-assisted development, utilizando ferramentas como GitHub Copilot, Cursor e Windsurf para acelerar desenvolvimento e otimizar produtividade. Proficiente em prompt engineering para maximizar eficiência com AI agents no ciclo de desenvolvimento.'
-                              .i18n,
-                        ),
-                        Visibility(
-                          visible: (MediaQuery.of(context).size.width > 800),
-                          child: Column(
-                            children: [
-                              Row(
-                                children: [
-                                  IconButton(
-                                    onPressed: () async {
-                                      launchUrl(Uri.parse('https://github.com/raulzanardo'));
-                                    },
-                                    icon: WidgetCustomIcon(iconName: 'github'),
-                                  ),
-                                  IconButton(
-                                    onPressed: () {
-                                      launchUrl(Uri.parse('https://www.linkedin.com/in/raulzanardo/'));
-                                    },
-                                    icon: WidgetCustomIcon(iconName: 'linkedin'),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
+                        Align(alignment: Alignment.center, child: photo),
+                        const SizedBox(height: 24),
+                        profile,
                       ],
-                    ),
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(child: profile),
+                      const SizedBox(width: 32),
+                      photo,
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 32),
+              const Divider(),
+              const SizedBox(height: 24),
+              _SectionTitle('Resumo Profissional'.i18n),
+              Text(
+                'Desenvolvedor mobile e frontend com mais de 5 anos de experiência, atuando principalmente com Flutter e Dart em aplicativos publicados nas lojas, além de React e TypeScript em produto SaaS e backend com Node.js e NestJS. Background em automação industrial, com experiência integrando aplicativos a hardware e IoT, e projetos próprios com ESP32 e Raspberry Pi.'
+                    .i18n,
+                style: theme.textTheme.bodyLarge?.copyWith(height: 1.65),
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 18,
+                runSpacing: 8,
+                children: const [
+                  _Link(
+                    label: 'raulzanardo.github.io',
+                    uri: 'https://raulzanardo.github.io',
                   ),
-                  const Divider(),
+                  _Link(label: 'GitHub', uri: 'https://github.com/raulzanardo'),
+                  _Link(
+                    label: 'LinkedIn',
+                    uri: 'https://www.linkedin.com/in/raulzanardo/',
+                  ),
                 ],
               ),
-              Text('Experiência Profissional'.i18n, style: const TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 20.0),
-              WidgetTextBox(
-                'Desenvolvedor Frontend na Petplace'.i18n,
-                'Atuação no desenvolvimento do 24Pet Shelter, plataforma SaaS para gestão de abrigos e ONGs de proteção animal. Desenvolvimento e evolução do frontend utilizando React e TypeScript, implementação de interfaces acessíveis, responsivas e performáticas. Otimização de fluxos críticos para usuários não técnicos, melhorando a usabilidade do sistema. Colaboração próxima com times de produto, QA e DevOps em ambiente ágil. Integração com pipelines de CI/CD no Microsoft Azure. - Maio de 2024 até Dezembro de 2025'
+              const SizedBox(height: 30),
+              const Divider(),
+              const SizedBox(height: 24),
+              _SectionTitle('Experiência Profissional'.i18n),
+              for (final experience in experiences)
+                _ExperienceTile(experience: experience),
+              const SizedBox(height: 8),
+              const Divider(),
+              const SizedBox(height: 24),
+              _SectionTitle('Formação Acadêmica'.i18n),
+              _Education(
+                title: 'Engenharia de Controle e Automação'.i18n,
+                details:
+                    'IFSP – Instituto Federal de São Paulo - 2009 – 2019'.i18n,
+              ),
+              _Education(
+                title: 'Técnico em Eletrônica'.i18n,
+                details: 'ETEC Professor Aprígio Gonzaga - 2007 – 2008'.i18n,
+              ),
+              const SizedBox(height: 18),
+              _SectionTitle('Cursos e Certificações'.i18n, small: true),
+              Text('Google UX Design Certificate – Coursera (2024)'.i18n),
+              Text('Flutter Provider Essential Course – Udemy (2024)'.i18n),
+              const SizedBox(height: 24),
+              _SectionTitle('Tecnologias'.i18n, small: true),
+              for (final technology in [
+                'Mobile: Flutter • Dart • Android • iOS • Provider (gerenciamento de estado)'
                     .i18n,
-              ),
-              WidgetTextBox(
-                'Desenvolvedor Flutter na MyOrbit'.i18n,
-                'Desenvolvimento do aplicativo MyOrbit, focado na gestão de relacionamentos e organização de círculos sociais com forte ênfase em privacidade. Desenvolvimento mobile com Flutter/Dart para Android e iOS, participação direta na concepção do produto e decisões técnicas. Implementação de fluxos complexos de UX/UI em colaboração com design. Desenvolvimento backend com NestJS/TypeScript, criando APIs REST escaláveis. Design e implementação de modelos de banco de dados e lógica de negócio. Autenticação, autorização e boas práticas de segurança. Aplicação de clean architecture e design patterns para escalabilidade. - Maio de 2024 até Dezembro de 2025'
+                'Frontend: React • Next.js • TypeScript/JavaScript • HTML • CSS'
                     .i18n,
-              ),
-              WidgetTextBox(
-                'Desenvolvedor Flutter na Pensenova'.i18n,
-                'Liderança técnica no desenvolvimento de aplicativos móveis voltados à automação industrial. Desenvolvimento completo de aplicações Flutter, da concepção à publicação. Criação do aplicativo CoPal, utilizado para parametrização e controle de robôs industriais. Design e implementação da UX/UI focada em ambientes industriais. Garantia de alta performance e confiabilidade em sistemas críticos. Integração entre software mobile e hardware de automação (IoT). - Outubro de 2020 até Maio de 2024'
+                'Backend: Node.js • NestJS • TypeScript • APIs REST • Autenticação e autorização'
                     .i18n,
-              ),
-              WidgetTextBox(
-                'Desenvolvedor de Automação na Nova Tecnologia'.i18n,
-                'Desenvolvimento de sistemas de automação industrial com SCADA. Programação de robôs industriais para processos de pintura. Elaboração de projetos elétricos e quadros de comando (EPLAN). Otimização e controle de processos industriais. - Outubro de 2014 até Abril de 2018'.i18n,
-              ),
-              WidgetTextBox('Técnico em Eletrônica na Flex Automation'.i18n, 'Manutenção e montagem de placas eletrônicas (SMD e PTH). Gerenciamento do setor de manutenção de automação residencial. Testes, controle de qualidade e diagnóstico de falhas. - Maio de 2014 até Setembro de 2014'.i18n),
-              WidgetTextBox('Estagiário de Automação na Nova Tecnologia'.i18n, 'Desenvolvimento de sistemas de controle para automação predial. Implementação de soluções de eficiência energética. Suporte técnico em projetos industriais. - Novembro de 2012 até Outubro de 2013'.i18n),
-              Text('Formação Acadêmica'.i18n, style: const TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 20.0),
-              WidgetTextBox('Engenharia de Controle e Automação'.i18n, 'IFSP – Instituto Federal de São Paulo - 2009 – 2019'.i18n),
-              WidgetTextBox('Técnico em Eletrônica'.i18n, 'ETEC Professor Aprígio Gonzaga - 2007 – 2008'.i18n),
-              Text('Cursos e Certificações'.i18n, style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold)),
-              Text('Google UX Design Certificate – Coursera (2024)'.i18n, textAlign: TextAlign.justify),
-              Text('Flutter Provider Essential Course – Udemy (2024)'.i18n, textAlign: TextAlign.justify),
-              const SizedBox(height: 20.0),
-              Text('Tecnologias'.i18n, style: const TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold)),
-              Text('Mobile: Flutter • Dart • Android • iOS • Provider'.i18n, textAlign: TextAlign.justify),
-              Text('Web: React • TypeScript • JavaScript • HTML • CSS • Node.js • NestJS'.i18n, textAlign: TextAlign.justify),
-              Text('Cloud & DevOps: Microsoft Azure • CI/CD • Git • GitHub • Docker'.i18n, textAlign: TextAlign.justify),
-              Text('Outras Tecnologias: Python • C/C++ • Bash • Arduino • PlatformIO • Linux'.i18n, textAlign: TextAlign.justify),
-              Text('Ferramentas: VS Code • Android Studio • Xcode • Figma • EPLAN'.i18n, textAlign: TextAlign.justify),
-              Text('AI & Produtividade: GitHub Copilot • Cursor • Windsurf • Prompt Engineering'.i18n, textAlign: TextAlign.justify),
-              Text('Idiomas: Português (Nativo) • Inglês (Avançado)'.i18n, textAlign: TextAlign.justify),
+                'Arquitetura: Clean Architecture • Design Patterns • Clean Code'
+                    .i18n,
+                'UX/UI: Experiência do usuário • Design de interface • Usabilidade • Figma'
+                    .i18n,
+                'Ferramentas e Entrega: Git • GitHub • CI/CD • Microsoft Azure • Docker • VS Code • Android Studio • Xcode'
+                    .i18n,
+                'Tecnologias Adicionais: Python • Bash • Linux'.i18n,
+                'IA e Produtividade: GitHub Copilot • Cursor • Windsurf • Engenharia de prompts'
+                    .i18n,
+                'Embarcado e IoT: ESP32 / ESP8266 • Raspberry Pi • C/C++ • PlatformIO • Painéis LED HUB75'
+                    .i18n,
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(technology),
+                ),
+              const SizedBox(height: 18),
+              _SectionTitle('Idiomas'.i18n, small: true),
+              Text('Português – Nativo'.i18n),
+              Text('Inglês – Avançado'.i18n),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.title, {this.small = false});
+
+  final String title;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          fontSize: small ? 20 : 23,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _Experience {
+  const _Experience(this.title, this.period, this.bullets, {this.appLink});
+
+  final String title;
+  final String period;
+  final List<String> bullets;
+  final String? appLink;
+}
+
+class _ExperienceTile extends StatelessWidget {
+  const _ExperienceTile({required this.experience});
+
+  final _Experience experience;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            experience.title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            experience.period,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (final bullet in experience.bullets)
+            Padding(
+              padding: const EdgeInsets.only(left: 4, bottom: 5),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('•  '),
+                  Expanded(
+                    child: Text(
+                      bullet,
+                      style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (experience.appLink != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 5, left: 4),
+              child: _Link(
+                label: 'App publicado: apps.apple.com/br/app/copal/id1660752505'
+                    .i18n,
+                uri: experience.appLink!,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Education extends StatelessWidget {
+  const _Education({required this.title, required this.details});
+
+  final String title;
+  final String details;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          Text(
+            details,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Link extends StatelessWidget {
+  const _Link({required this.label, required this.uri});
+
+  final String label;
+  final String uri;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+    return InkWell(
+      onTap: () => launchUrl(Uri.parse(uri)),
+      child: Text(label, style: TextStyle(color: color)),
     );
   }
 }

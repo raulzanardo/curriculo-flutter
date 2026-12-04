@@ -20,7 +20,7 @@ class _PagePortfolioState extends State<PagePortfolio> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: SizedBox(
-          width: 700,
+          width: 860,
           child: Align(
             alignment: Alignment.topCenter,
             child: Wrap(
@@ -31,23 +31,38 @@ class _PagePortfolioState extends State<PagePortfolio> {
                 WidgetPortfolioItem(
                   image: 'assets/images/portfolio/myorbit_logo.png',
                   title: 'MyOrbit',
-                  body: 'Aplicativo focado na gestão de relacionamentos e organização de círculos sociais'.i18n,
+                  body:
+                      'Aplicativo focado na gestão de relacionamentos e organização de círculos sociais'
+                          .i18n,
                   backgroundColor: Colors.white,
-                  portfolioPage: const PagePortfolioMyOrbit(title: 'MyOrbit', image: 'assets/images/portfolio/myorbit_logo.png'),
+                  portfolioPage: const PagePortfolioMyOrbit(
+                    title: 'MyOrbit',
+                    image: 'assets/images/portfolio/myorbit_logo.png',
+                  ),
                 ),
                 WidgetPortfolioItem(
                   image: 'assets/images/portfolio/petplace_logo.png',
                   title: '24Pet Shelter',
-                  body: 'Plataforma SaaS para gestão de abrigos e ONGs de proteção animal'.i18n,
+                  body:
+                      'Plataforma SaaS para gestão de abrigos e ONGs de proteção animal'
+                          .i18n,
                   backgroundColor: Colors.white,
-                  portfolioPage: const PagePortfolioPetplace(title: '24Pet Shelter', image: 'assets/images/portfolio/petplace_logo.png'),
+                  portfolioPage: const PagePortfolioPetplace(
+                    title: '24Pet Shelter',
+                    image: 'assets/images/portfolio/petplace_logo.png',
+                  ),
                 ),
                 WidgetPortfolioItem(
                   image: 'assets/images/portfolio/copal_logo.png',
                   title: 'CoPal',
-                  body: 'Aplicativo utilizado para parametrizar e controlar robôs de Paletização'.i18n,
+                  body:
+                      'Aplicativo utilizado para parametrizar e controlar robôs de Paletização'
+                          .i18n,
                   backgroundColor: const Color.fromARGB(255, 97, 126, 139),
-                  portfolioPage: const PagePortfolioCopal(title: 'CoPal', image: 'assets/images/portfolio/copal_logo.png'),
+                  portfolioPage: const PagePortfolioCopal(
+                    title: 'CoPal',
+                    image: 'assets/images/portfolio/copal_logo.png',
+                  ),
                 ),
               ],
             ),

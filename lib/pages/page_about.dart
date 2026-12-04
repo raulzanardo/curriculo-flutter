@@ -22,7 +22,7 @@ class _PageAboutState extends State<PageAbout> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: SizedBox(
-          width: 700,
+          width: 860,
           child: Column(
             children: [
               WidgetTextBox(
@@ -30,7 +30,11 @@ class _PageAboutState extends State<PageAbout> {
                 'Sou desenvolvedor Flutter há mais de 5 anos e também trabalho com desenvolvimento web utilizando React e backend com NestJS. Com formação em Engenharia de Controle e Automação, especializo-me no desenvolvimento de aplicativos mobile e web para o setor industrial, atuando em todo o ciclo de desenvolvimento: desde a concepção e design de interfaces até testes, otimização e publicação de soluções robustas e escaláveis.'
                     .i18n,
               ),
-              WidgetTextBox('', 'Nascido e criado em São Paulo, sou apaixonado por tecnologia e inovação. Nos meus momentos livres, exercito minha criatividade através da programação, design de interfaces, desenvolvimento de projetos eletrônicos e produção musical.'.i18n),
+              WidgetTextBox(
+                '',
+                'Nascido e criado em São Paulo, sou apaixonado por tecnologia e inovação. Nos meus momentos livres, exercito minha criatividade através da programação, design de interfaces, desenvolvimento de projetos eletrônicos e produção musical.'
+                    .i18n,
+              ),
               WidgetTextBox(
                 '',
                 'Reconhecido pela minha abordagem criativa na resolução de problemas e paixão por inovação, valorizo a experimentação e não tenho receio de explorar novas tecnologias. Acredito em metas bem definidas, comunicação clara e processos estruturados. Família e amigos são fundamentais na minha vida, proporcionando equilíbrio entre vida pessoal e profissional.'
@@ -52,7 +56,10 @@ class _PageAboutState extends State<PageAbout> {
                       onTap: () {
                         launchUrl(emailLaunchUri);
                       },
-                      child: const Text('raulzanardo@gmail.com', style: TextStyle(color: Colors.blue)),
+                      child: const Text(
+                        'raulzanardo@gmail.com',
+                        style: TextStyle(color: Colors.blue),
+                      ),
                     ),
                   ),
                 ],
@@ -68,7 +75,10 @@ class _PageAboutState extends State<PageAbout> {
                       onTap: () {
                         launchUrl(Uri.parse('https://github.com/raulzanardo'));
                       },
-                      child: const Text('github.com/raulzanardo', style: TextStyle(color: Colors.blue)),
+                      child: const Text(
+                        'github.com/raulzanardo',
+                        style: TextStyle(color: Colors.blue),
+                      ),
                     ),
                   ),
                 ],
@@ -82,9 +92,14 @@ class _PageAboutState extends State<PageAbout> {
                     cursor: SystemMouseCursors.click,
                     child: GestureDetector(
                       onTap: () {
-                        launchUrl(Uri.parse('https://www.linkedin.com/in/raulzanardo/'));
+                        launchUrl(
+                          Uri.parse('https://www.linkedin.com/in/raulzanardo/'),
+                        );
                       },
-                      child: const Text('linkedin.com/in/raulzanardo/', style: TextStyle(color: Colors.blue)),
+                      child: const Text(
+                        'linkedin.com/in/raulzanardo/',
+                        style: TextStyle(color: Colors.blue),
+                      ),
                     ),
                   ),
                 ],
@@ -100,7 +115,10 @@ class _PageAboutState extends State<PageAbout> {
                       shape: BoxShape.rectangle,
                       borderRadius: BorderRadius.all(Radius.circular(20)),
                       color: Colors.white,
-                      image: DecorationImage(fit: BoxFit.fitWidth, image: AssetImage('assets/images/photo_about.png')),
+                      image: DecorationImage(
+                        fit: BoxFit.fitWidth,
+                        image: AssetImage('assets/images/photo_about.png'),
+                      ),
                     ),
                   );
                 },

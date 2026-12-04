@@ -7,13 +7,15 @@ extension Localization on String {
       {"pt-BR": "Oi, meu nome é Raul!", "en-US": "Hello, my name is Raul!"} +
       {
         "pt-BR":
-            "Sou desenvolvedor Flutter há mais de 5 anos e também trabalho com desenvolvimento web utilizando React e backend com NestJS. Com formação em Engenharia de Controle e Automação, especializo-me no desenvolvimento de aplicativos mobile e web para o setor industrial, atuando em todo o ciclo de desenvolvimento: desde a concepção e design de interfaces até testes, otimização e publicação de soluções robustas e escaláveis.",
+            "Sou desenvolvedor mobile e frontend com mais de 5 anos de experiência, atuando principalmente com Flutter e Dart em aplicativos publicados nas lojas, além de React e TypeScript em produto SaaS e backend com Node.js e NestJS. Tenho formação em Engenharia de Controle e Automação e experiência integrando aplicativos a hardware e IoT, além de projetos próprios com ESP32 e Raspberry Pi.",
         "en-US":
-            "I've been a Flutter developer for over 5 years and also work with web development using React and backend with NestJS. With a degree in Control and Automation Engineering, I specialize in developing mobile and web applications for the industrial sector, working throughout the entire development cycle: from concept and interface design to testing, optimization, and publishing robust and scalable solutions.",
+            "I'm a mobile and frontend developer with over 5 years of experience, working primarily with Flutter and Dart on apps published in app stores, as well as React and TypeScript for SaaS products and Node.js and NestJS backend services. I have a degree in Control and Automation Engineering and experience integrating apps with hardware and IoT, as well as personal projects with ESP32 and Raspberry Pi.",
       } +
       {
-        "pt-BR": "Nascido e criado em São Paulo, sou apaixonado por tecnologia e inovação. Nos meus momentos livres, exercito minha criatividade através da programação, design de interfaces, desenvolvimento de projetos eletrônicos e produção musical.",
-        "en-US": "Born and raised in São Paulo, I'm passionate about technology and innovation. In my free time, I exercise my creativity through programming, interface design, electronic projects, and music production.",
+        "pt-BR":
+            "Nascido e criado em São Paulo, sou apaixonado por tecnologia e inovação. Nos meus momentos livres, exercito minha criatividade através da programação, design de interfaces, desenvolvimento de projetos eletrônicos e produção musical.",
+        "en-US":
+            "Born and raised in São Paulo, I'm passionate about technology and innovation. In my free time, I exercise my creativity through programming, interface design, electronic projects, and music production.",
       } +
       {
         "pt-BR":
