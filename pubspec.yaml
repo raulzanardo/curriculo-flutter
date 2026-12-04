@@ -31,12 +31,12 @@ dependencies:
     sdk: flutter
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
-  i18n_extension: ^15.1.0
+  cupertino_icons: ^2.0.0
+  i18n_extension: ^16.0.3
   provider: ^6.1.5+1
   flutter_launcher_icons: ^0.14.4
-  url_launcher: ^6.3.2
-  flutter_svg: ^2.2.3
+  url_launcher: ^6.3.3
+  flutter_svg: ^2.5.1
   carousel_slider: ^5.1.1
 dev_dependencies:
   flutter_test:
